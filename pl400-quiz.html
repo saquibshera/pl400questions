@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>PL-400 Exam Q&A</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #0d0f14;
+    --surface: #161922;
+    --card: #1e2230;
+    --border: #2a2f3f;
+    --accent: #4f8ef7;
+    --accent2: #7c3aed;
+    --green: #22c55e;
+    --red: #f43f5e;
+    --amber: #f59e0b;
+    --text: #e8eaf0;
+    --muted: #6b7280;
+    --tag-bg: #1a2035;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Syne', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, #0f1624 0%, #1a1035 50%, #0d1a2e 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 28px 32px 24px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .header-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .logo { display: flex; align-items: center; gap: 12px; }
+  .logo-badge {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 6px 12px;
+    border-radius: 6px;
+    text-transform: uppercase;
+  }
+  .logo-title {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+  }
+  .logo-title span { color: var(--accent); }
+
+  .stats-bar {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+  }
+  .stat { text-align: center; }
+  .stat-val { font-size: 18px; font-weight: 700; color: var(--accent); font-family: 'DM Mono', monospace; }
+  .stat-lbl { font-size: 10px; letter-spacing: 1px; color: var(--muted); text-transform: uppercase; }
+
+  /* DOMAIN FILTER */
+  .filter-bar {
+    max-width: 960px;
+    margin: 24px auto 0;
+    padding: 0 32px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .filter-btn {
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s;
+    letter-spacing: 0.3px;
+  }
+  .filter-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .filter-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  /* MAIN */
+  .main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 28px 32px 60px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  /* QUESTION CARD */
+  .qcard {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .qcard:hover { border-color: #3a4155; }
+  .qcard.revealed { border-color: var(--accent); }
+
+  .qcard-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 20px 22px 16px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .q-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 3px 8px;
+    border-radius: 5px;
+    white-space: nowrap;
+    margin-top: 2px;
+  }
+  .q-body { flex: 1; }
+  .q-domain {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 8px;
+  }
+  .q-text {
+    font-size: 14.5px;
+    font-weight: 600;
+    line-height: 1.55;
+    color: var(--text);
+  }
+  .q-chevron {
+    font-size: 18px;
+    color: var(--muted);
+    transition: transform 0.25s;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .qcard.revealed .q-chevron { transform: rotate(180deg); color: var(--accent); }
+
+  /* OPTIONS */
+  .q-options {
+    padding: 0 22px 4px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .option {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 14px;
+    font-size: 13.5px;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .option:hover { border-color: var(--accent); background: #1a2035; }
+  .option.correct { background: #0d2a1a; border-color: var(--green); color: #86efac; }
+  .option.wrong { background: #2a0d18; border-color: var(--red); color: #fda4af; }
+  .option-letter {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1px 6px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .option.correct .option-letter { background: #134d29; border-color: var(--green); color: var(--green); }
+  .option.wrong .option-letter { background: #4a0e20; border-color: var(--red); color: var(--red); }
+
+  /* ANSWER */
+  .q-answer {
+    display: none;
+    padding: 14px 22px 18px;
+    border-top: 1px solid var(--border);
+    margin-top: 8px;
+  }
+  .qcard.revealed .q-answer { display: block; }
+  .answer-label {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--green);
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .answer-text {
+    font-size: 13.5px;
+    color: #9ca3af;
+    line-height: 1.6;
+    font-family: 'DM Mono', monospace;
+    font-weight: 400;
+  }
+  .answer-text strong { color: var(--green); font-weight: 500; }
+
+  /* DOMAIN COLOR MAP */
+  .d-design  { background: #1a1035; color: #a78bfa; }
+  .d-build   { background: #0d1f35; color: #60a5fa; }
+  .d-improve { background: #0d2a1a; color: #4ade80; }
+  .d-ux      { background: #2a1a0d; color: #fb923c; }
+  .d-extend  { background: #2a0d1a; color: #f472b6; }
+  .d-int     { background: #1a2a0d; color: #a3e635; }
+
+  /* PROGRESS BAR */
+  .progress-wrap {
+    max-width: 960px;
+    margin: 16px auto 0;
+    padding: 0 32px;
+  }
+  .progress-bar-bg {
+    height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 2px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+  .progress-text {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+
+  @media (max-width: 600px) {
+    .header { padding: 18px 16px; }
+    .main { padding: 16px 16px 48px; }
+    .filter-bar { padding: 0 16px; }
+    .progress-wrap { padding: 0 16px; }
+    .q-text { font-size: 13.5px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-badge">PL-400</div>
+      <div class="logo-title">Power Platform <span>Developer</span></div>
+    </div>
+    <div class="stats-bar">
+      <div class="stat"><div class="stat-val" id="total-q">50</div><div class="stat-lbl">Questions</div></div>
+      <div class="stat"><div class="stat-val" id="revealed-q">0</div><div class="stat-lbl">Revealed</div></div>
+      <div class="stat"><div class="stat-val" id="score-q">—</div><div class="stat-lbl">Score</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="progress-wrap">
+  <div class="progress-bar-bg"><div class="progress-bar-fill" id="prog-fill"></div></div>
+  <div class="progress-text" id="prog-text">0 of 50 answered</div>
+</div>
+
+<div class="filter-bar" id="filter-bar">
+  <button class="filter-btn active" data-domain="all">All Domains</button>
+  <button class="filter-btn" data-domain="design">Technical Design</button>
+  <button class="filter-btn" data-domain="build">Build Solutions</button>
+  <button class="filter-btn" data-domain="improve">Power Apps</button>
+  <button class="filter-btn" data-domain="ux">User Experience</button>
+  <button class="filter-btn" data-domain="extend">Extend Platform</button>
+  <button class="filter-btn" data-domain="int">Integrations</button>
+</div>
+
+<div class="main" id="q-container"></div>
+
+<script>
+const QUESTIONS = [
+  // ── DOMAIN 1: Technical Design ──────────────────────────────
+  { id:1, domain:"design", domainLabel:"Technical Design",
+    q:"A company needs to store IoT sensor readings with very high write volumes and rarely updates existing rows. Which Dataverse table type should be used?",
+    opts:["Standard table","Activity table","Elastic table","Virtual table"],
+    ans:2, exp:"Elastic tables are designed for high-throughput, append-heavy scenarios like IoT data ingestion where row updates are rare." },
+
+  { id:2, domain:"design", domainLabel:"Technical Design",
+    q:"You need to expose a Dataverse operation as a reusable API endpoint consumable by external apps without a plugin. What should you create?",
+    opts:["Custom connector","Custom API","Business rule","Cloud flow with HTTP trigger"],
+    ans:1, exp:"Custom APIs allow you to define reusable message endpoints in Dataverse that can be called by external apps or automation." },
+
+  { id:3, domain:"design", domainLabel:"Technical Design",
+    q:"An organization needs row-level data isolation so each business unit only sees its own records. Which feature should you configure?",
+    opts:["Field-level security","Column security profiles","Business unit ownership + security roles","Teams"],
+    ans:2, exp:"Business unit ownership combined with security roles controls record-level access so users only see records owned by their business unit." },
+
+  { id:4, domain:"design", domainLabel:"Technical Design",
+    q:"A solution needs to be deployed across Dev, Test, and Prod environments automatically. Which tooling supports CI/CD pipeline tasks for Power Platform solutions?",
+    opts:["Power Platform Admin Center","Power Platform Build Tools","Azure Logic Apps","Deployment Manager"],
+    ans:1, exp:"Power Platform Build Tools provide Azure DevOps pipeline tasks to export, unpack, check, and import solutions for repeatable CI/CD ALM workflows." },
+
+  { id:5, domain:"design", domainLabel:"Technical Design",
+    q:"You are designing an integration where Dataverse must call an external REST API every time a record is updated. What is the most appropriate approach?",
+    opts:["Scheduled cloud flow","Plugin calling Azure Function via Service Bus","Power Automate instant flow","Virtual table provider"],
+    ans:1, exp:"A plugin triggers synchronously on record update; for heavy/external calls it queues to Service Bus, and an Azure Function processes asynchronously to prevent system slowdown." },
+
+  { id:6, domain:"design", domainLabel:"Technical Design",
+    q:"Which environment variable type should you use to store a JSON configuration object referenced by cloud flows and plugins across environments?",
+    opts:["String","Secret","Data source","JSON (Object)"],
+    ans:3, exp:"Environment variables support JSON (Object) type for storing structured config objects that can be referenced across flows and plugins without hardcoding values." },
+
+  { id:7, domain:"design", domainLabel:"Technical Design",
+    q:"A managed solution is deployed to production. A system customizer modifies a form in production directly. What is the impact?",
+    opts:["Changes are merged into the managed solution","Changes create an unmanaged active layer on top","The solution is corrupted","Changes are blocked by default"],
+    ans:1, exp:"Direct changes in production create an unmanaged active customization layer that sits on top of the managed solution, which can cause upgrade conflicts." },
+
+  { id:8, domain:"design", domainLabel:"Technical Design",
+    q:"You need to share a canvas app with external users (outside your Azure AD tenant). Which sharing method should you use?",
+    opts:["Share with Azure AD group","Azure AD B2B guest access","Publish to AppSource","Embed in SharePoint"],
+    ans:1, exp:"Azure AD B2B allows external users to be invited as guests to your tenant, enabling canvas app sharing with people outside the organization." },
+
+  // ── DOMAIN 2: Build Power Platform Solutions ─────────────────
+  { id:9, domain:"build", domainLabel:"Build Solutions",
+    q:"You need to create a Power Automate flow that retries a failed HTTP call up to 3 times with exponential back-off. Which setting should you configure?",
+    opts:["Run after","Retry policy on the HTTP action","Concurrency control","Scope action"],
+    ans:1, exp:"The Retry Policy property on the HTTP action allows you to set a retry count and interval, supporting fixed and exponential back-off strategies." },
+
+  { id:10, domain:"build", domainLabel:"Build Solutions",
+    q:"A cloud flow must send an email only when an HTTP action fails. Which control should you configure on the Send Email action?",
+    opts:["Parallel branch","Scope","Configure run after: has failed","Do-until loop"],
+    ans:2, exp:"'Configure run after: has failed' makes the downstream action execute only when the preceding action fails, enabling error-handling branches." },
+
+  { id:11, domain:"build", domainLabel:"Build Solutions",
+    q:"You need to call Dataverse Web API from an external application using application identity (no user context). Which authentication should you use?",
+    opts:["Username/password OAuth","Azure AD app registration with client credentials flow","Basic authentication","Shared Access Signature"],
+    ans:1, exp:"Application users authenticated via Azure AD app registration with client credentials (client ID + secret/certificate) allow server-to-server calls to Dataverse without a user context." },
+
+  { id:12, domain:"build", domainLabel:"Build Solutions",
+    q:"Which solution component type is used to define reusable sets of privileges that can be assigned to users or teams?",
+    opts:["Business rule","Security role","Access team template","Field security profile"],
+    ans:1, exp:"Security roles define a set of privileges (read, write, create, delete, append, etc.) on entities and are assigned to users or teams to control access." },
+
+  { id:13, domain:"build", domainLabel:"Build Solutions",
+    q:"A Power Automate flow must loop through 10,000 Dataverse records. Which action avoids throttling and processes records efficiently?",
+    opts:["Apply to each on List rows","Do Until with pagination","List rows with page size 5000 + next link pagination","Parallel branches"],
+    ans:2, exp:"Using List rows with page size 5000 and following the @odata.nextLink token handles large record sets efficiently without hitting throttle limits in a single call." },
+
+  { id:14, domain:"build", domainLabel:"Build Solutions",
+    q:"You need to prevent a Dataverse record from being saved when a mandatory business condition fails. Where should this logic be implemented?",
+    opts:["Client-side JavaScript","Business rule (set field value)","Synchronous pre-validation plugin","Asynchronous workflow"],
+    ans:2, exp:"A synchronous pre-validation plugin runs before the database operation and can throw an InvalidPluginExecutionException to stop the save and surface an error to the user." },
+
+  { id:15, domain:"build", domainLabel:"Build Solutions",
+    q:"When creating an Azure DevOps pipeline to deploy a Power Platform solution, which task exports the solution as an unmanaged solution for source control?",
+    opts:["Power Platform Import Solution","Power Platform Export Solution","Power Platform Pack Solution","Power Platform Publish Customizations"],
+    ans:1, exp:"The 'Power Platform Export Solution' Build Tools task exports the solution from an environment; the unpack task then breaks it into source files for version control." },
+
+  { id:16, domain:"build", domainLabel:"Build Solutions",
+    q:"A solution import fails in a test environment due to a missing component. How do you identify the missing component?",
+    opts:["Review the solution history in the source environment","Check the solution import log / error details in the target environment","Run solution checker","Compare environment versions"],
+    ans:1, exp:"The solution import log in the target environment shows exactly which components are missing, misconfigured, or causing the import failure." },
+
+  // ── DOMAIN 3: Implement Power Apps Improvements ───────────────
+  { id:17, domain:"improve", domainLabel:"Power Apps",
+    q:"A model-driven app form needs to show or hide a section based on the value of a field without writing code. Which feature should you use?",
+    opts:["JavaScript on form load","Plugin","Business rule (show/hide)","Power Automate flow"],
+    ans:2, exp:"Business rules in model-driven apps support show/hide, enable/disable, and set-value actions on fields/sections based on conditions without code." },
+
+  { id:18, domain:"improve", domainLabel:"Power Apps",
+    q:"You need to add a custom button to the command bar of a model-driven app that runs custom JavaScript. Which tool should you use?",
+    opts:["App Designer","Power Apps component framework","Ribbon Workbench / Command Designer","Solution Explorer"],
+    ans:2, exp:"The Command Designer (formerly Ribbon Workbench) is the supported tool for adding and configuring custom commands and buttons in model-driven app command bars." },
+
+  { id:19, domain:"improve", domainLabel:"Power Apps",
+    q:"A canvas app displays a gallery with 500 records from Dataverse. Performance is poor. What is the most effective optimization?",
+    opts:["Use Collection() to cache all records","Use delegation-compatible functions and filter at the data source","Increase the data row limit to 2000","Use a timer to refresh data"],
+    ans:1, exp:"Delegation pushes filter/sort operations to the data source (Dataverse) so only needed rows are returned, preventing loading all 500 records into the app client." },
+
+  { id:20, domain:"improve", domainLabel:"Power Apps",
+    q:"Which formula retrieves the email of the currently signed-in user in a canvas app?",
+    opts:["User().Email","Office365Users.MyProfileV2().mail","CurrentUser.Email","Param(\"email\")"],
+    ans:0, exp:"User().Email is a built-in canvas app function that returns the email address of the currently authenticated user." },
+
+  { id:21, domain:"improve", domainLabel:"Power Apps",
+    q:"You want to share state (like selected record) between multiple screens in a canvas app without passing parameters. What should you use?",
+    opts:["Navigate() context parameter","Global variable (Set())","Local variable (UpdateContext())","Collection"],
+    ans:1, exp:"Global variables created with Set() are accessible across all screens in a canvas app, making them ideal for sharing state like selected records." },
+
+  { id:22, domain:"improve", domainLabel:"Power Apps",
+    q:"A model-driven app needs to validate a phone number format when a user leaves the field. Which approach is recommended?",
+    opts:["Power Automate flow","Post-save plugin","JavaScript form library with OnChange event","Business rule"],
+    ans:2, exp:"JavaScript registered on a field's OnChange event runs client-side validation immediately when the user leaves the field, providing real-time feedback." },
+
+  // ── DOMAIN 4: Extend the User Experience ─────────────────────
+  { id:23, domain:"ux", domainLabel:"User Experience",
+    q:"You need to create a reusable, fully encapsulated custom UI control deployable across model-driven and canvas apps. What should you build?",
+    opts:["HTML web resource","Custom connector","Power Apps Component Framework (PCF) control","Canvas component"],
+    ans:2, exp:"PCF controls are code components with isolated rendering and logic, reusable across model-driven and canvas apps, deployable as solution components." },
+
+  { id:24, domain:"ux", domainLabel:"User Experience",
+    q:"A PCF control needs to notify the model-driven form that a value has changed. Which method should be called?",
+    opts:["this.setState()","notifyOutputChanged()","context.parameters.refresh()","triggerFormSave()"],
+    ans:1, exp:"notifyOutputChanged() tells the Power Apps framework that the component's output has changed, triggering the getOutputs() method to retrieve the new value." },
+
+  { id:25, domain:"ux", domainLabel:"User Experience",
+    q:"You need to display a chart in a canvas app that is not natively available. What is the best approach?",
+    opts:["Embed an HTML web resource","Use a PCF control with a charting library","Use Power BI tile","Use iframe to external URL"],
+    ans:1, exp:"A PCF control can wrap any JavaScript charting library (Chart.js, D3, etc.) and expose it as a native-feeling component in canvas apps." },
+
+  { id:26, domain:"ux", domainLabel:"User Experience",
+    q:"Which file is required to register a PCF control and define its properties and inputs/outputs?",
+    opts:["package.json","ControlManifest.Input.xml","index.ts","featureconfig.json"],
+    ans:1, exp:"ControlManifest.Input.xml defines the control's namespace, version, properties, resources, and type (field or dataset), and is required for PCF registration." },
+
+  { id:27, domain:"ux", domainLabel:"User Experience",
+    q:"You need to deploy a PCF control to Dataverse. Which CLI command packages the control into a solution?",
+    opts:["pac pcf push","pac solution add-reference","pac pcf init","pac auth create"],
+    ans:0, exp:"'pac pcf push' builds and deploys the PCF control directly to a Dataverse environment for testing. For production, 'pac solution add-reference' is used to include it in a solution." },
+
+  { id:28, domain:"ux", domainLabel:"User Experience",
+    q:"A JavaScript web resource needs to read a field value on a model-driven form. Which API method should you use?",
+    opts:["Xrm.Page.getAttribute(\"fieldname\").getValue()","formContext.getAttribute(\"fieldname\").getValue()","Xrm.Utility.getFormContext()","document.getElementById(\"fieldname\").value"],
+    ans:1, exp:"formContext.getAttribute(\"fieldname\").getValue() is the current supported API (Xrm.Page is deprecated) for reading field values in model-driven app JavaScript." },
+
+  // ── DOMAIN 5: Extend the Platform ────────────────────────────
+  { id:29, domain:"extend", domainLabel:"Extend Platform",
+    q:"A plugin must update a related record during a pre-operation stage. Which service should be used to perform Dataverse operations inside a plugin?",
+    opts:["HttpClient","IOrganizationService","IPluginExecutionContext","ITracingService"],
+    ans:1, exp:"IOrganizationService provides the CRUD methods (Create, Retrieve, Update, Delete, Execute) for interacting with Dataverse records inside a plugin." },
+
+  { id:30, domain:"extend", domainLabel:"Extend Platform",
+    q:"You need to write to the plugin trace log for debugging. Which interface should you use?",
+    opts:["IOrganizationService","IPluginExecutionContext","ITracingService","IServiceProvider"],
+    ans:2, exp:"ITracingService.Trace() writes messages to the plugin trace log, which is visible in the Plugin Trace Log entity or in the error details when a plugin throws an exception." },
+
+  { id:31, domain:"extend", domainLabel:"Extend Platform",
+    q:"A plugin registered as synchronous pre-operation should not proceed when invalid data is submitted. How should you halt the operation?",
+    opts:["Return null","Throw new InvalidPluginExecutionException(\"message\")","Set context.OutputParameters[\"result\"] = false","Call IOrganizationService.Delete()"],
+    ans:1, exp:"Throwing an InvalidPluginExecutionException from a synchronous plugin cancels the operation and displays the exception message to the user as a business error." },
+
+  { id:32, domain:"extend", domainLabel:"Extend Platform",
+    q:"You need to access input parameters passed to a plugin, such as the Target entity on a Create message. How do you access it?",
+    opts:["context.InputParameters[\"Target\"] as Entity","context.OutputParameters[\"entity\"]","context.SharedVariables[\"Target\"]","context.PreEntityImages[\"Target\"]"],
+    ans:0, exp:"context.InputParameters[\"Target\"] contains the Entity (or EntityReference) being operated on. For Create and Update messages this is the Target entity." },
+
+  { id:33, domain:"extend", domainLabel:"Extend Platform",
+    q:"A plugin needs to read the original value of a field before the update was applied. What should be used?",
+    opts:["context.InputParameters[\"Target\"]","context.PreEntityImages[\"PreImage\"]","context.PostEntityImages[\"PostImage\"]","context.SharedVariables"],
+    ans:1, exp:"Pre-entity images capture the state of the record before the operation. You must register the image on the step and access it via context.PreEntityImages." },
+
+  { id:34, domain:"extend", domainLabel:"Extend Platform",
+    q:"Which plugin registration stage runs AFTER the database operation and can access both pre and post images?",
+    opts:["Pre-validation","Pre-operation","Post-operation","Asynchronous post-operation"],
+    ans:2, exp:"The Post-operation stage runs after the database write and is synchronous (within the transaction), giving access to both pre and post entity images." },
+
+  { id:35, domain:"extend", domainLabel:"Extend Platform",
+    q:"You want to define a new message in Dataverse that can be called via the Web API without an SDK. What should you create?",
+    opts:["Workflow action","Custom API","Plugin assembly","Custom connector"],
+    ans:1, exp:"Custom APIs let you define a new message endpoint in Dataverse, callable via Web API or SDK, with optional request/response parameters and a backing plugin." },
+
+  { id:36, domain:"extend", domainLabel:"Extend Platform",
+    q:"Which command registers a plugin assembly using Power Platform CLI?",
+    opts:["pac plugin push","pac solution add-reference","pac plugin init","pac tool prt"],
+    ans:3, exp:"'pac tool prt' launches the Plugin Registration Tool (PRT), which is used to register plugin assemblies, steps, images, and service endpoints in Dataverse." },
+
+  { id:37, domain:"extend", domainLabel:"Extend Platform",
+    q:"A plugin step is registered to run asynchronously. Which implication is true?",
+    opts:["It can stop the save operation","It runs in a separate System Job outside the database transaction","It has access to Pre-entity images by default","It runs before the Post-operation stage"],
+    ans:1, exp:"Asynchronous plugins run in a background System Job, outside the original transaction. They cannot cancel the operation but are useful for long-running or non-critical tasks." },
+
+  // ── DOMAIN 6: Develop Integrations ───────────────────────────
+  { id:38, domain:"int", domainLabel:"Integrations",
+    q:"An Azure Function needs to be triggered when a Dataverse plugin posts a message to Azure Service Bus. Which Service Bus entity should the plugin use?",
+    opts:["Topic","Queue","Relay","Event Hub"],
+    ans:1, exp:"A Service Bus Queue is the standard target for Dataverse plugin Service Endpoint registrations; the Azure Function can be triggered by messages arriving on the queue." },
+
+  { id:39, domain:"int", domainLabel:"Integrations",
+    q:"You need to call an external SOAP API from Power Automate. No built-in connector exists. What should you create?",
+    opts:["Virtual table provider","Custom connector with OpenAPI definition","Azure API Management policy","HTTP action with raw XML"],
+    ans:1, exp:"A custom connector can be defined using an OpenAPI (Swagger) spec or by manually defining actions, allowing Power Automate to call SOAP or REST APIs without code." },
+
+  { id:40, domain:"int", domainLabel:"Integrations",
+    q:"Which Dataverse API endpoint format is correct for retrieving a specific account by ID using the Web API?",
+    opts:["/api/data/v9.2/accounts(id)?$select=name","/api/v1/accounts/id","/api/data/accounts?filter=id","GET /dataverse/accounts/id"],
+    ans:0, exp:"Dataverse Web API uses OData format: /api/data/v9.2/[entitysetname]([GUID])? with optional $select, $expand, $filter query options." },
+
+  { id:41, domain:"int", domainLabel:"Integrations",
+    q:"An integration writes thousands of records to Dataverse. Which API feature reduces round-trips by batching multiple operations in a single HTTP call?",
+    opts:["Parallel branches in flow","OData $batch endpoint","Upsert operation","Bulk delete job"],
+    ans:1, exp:"The OData $batch endpoint (/api/data/v9.2/$batch) allows multiple create, update, delete, or retrieve requests to be sent in a single HTTP call, reducing latency." },
+
+  { id:42, domain:"int", domainLabel:"Integrations",
+    q:"You need to create or update a Dataverse record based on an alternate key without checking if it exists first. Which HTTP method should you use?",
+    opts:["POST","PUT","PATCH with alternate key","DELETE then POST"],
+    ans:2, exp:"PATCH with an alternate key performs an upsert: if a record with that key exists it is updated, otherwise a new record is created — all in one operation." },
+
+  { id:43, domain:"int", domainLabel:"Integrations",
+    q:"Which authentication method is recommended for an Azure Function to call the Dataverse Web API in a server-to-server scenario?",
+    opts:["API key header","Basic auth with admin credentials","Azure AD app registration with client credentials + application user in Dataverse","Shared Access Signature"],
+    ans:2, exp:"Register an Azure AD app, add it as an application user in Dataverse with appropriate security roles, and use client credentials flow to get a token — this is the secure S2S pattern." },
+
+  { id:44, domain:"int", domainLabel:"Integrations",
+    q:"A virtual table in Dataverse maps to data in an external SQL database. Which component retrieves and writes the external data?",
+    opts:["Custom API","OData v4 data provider or custom virtual table provider","Azure Data Factory","Power Query connector"],
+    ans:1, exp:"Virtual tables require a data provider (OData v4 built-in, or a custom provider plugin) that intercepts CRUD operations and translates them to the external data source." },
+
+  { id:45, domain:"int", domainLabel:"Integrations",
+    q:"You need Power Automate to receive real-time events when a Dataverse record is created. Which trigger should you use?",
+    opts:["Recurrence trigger","When a row is added, modified or deleted (Dataverse trigger)","HTTP request trigger","When a file is created (SharePoint)"],
+    ans:1, exp:"The Dataverse connector's 'When a row is added, modified or deleted' trigger uses server-side event subscription to fire the flow in near real-time on data changes." },
+
+  { id:46, domain:"int", domainLabel:"Integrations",
+    q:"An external system needs to subscribe to Dataverse events and receive a webhook notification. What should you configure?",
+    opts:["Service Bus endpoint","Webhook endpoint registration in Plugin Registration Tool","Custom API","Power Automate HTTP trigger exposed as webhook"],
+    ans:1, exp:"Dataverse supports webhook registrations (via Plugin Registration Tool) that POST event payloads to an external HTTPS endpoint when registered events occur." },
+
+  // ── MIXED / ADVANCED ─────────────────────────────────────────
+  { id:47, domain:"extend", domainLabel:"Extend Platform",
+    q:"You need to ensure a plugin only fires when the 'revenue' field is included in the update payload. What should you configure?",
+    opts:["Filtering attributes on the plugin step","Pre-entity image","Post-entity image","Secure configuration"],
+    ans:0, exp:"Filtering attributes on a plugin step tell Dataverse to only execute the plugin when one of those specified attributes is included in the update operation." },
+
+  { id:48, domain:"build", domainLabel:"Build Solutions",
+    q:"A solution must be unmanaged in Dev and managed in Test/Prod. Which export option should be used for Test/Prod deployment?",
+    opts:["Export as unmanaged","Export as managed","Export as both","Clone solution"],
+    ans:1, exp:"Managed solutions are used in Test and Production environments to prevent direct customization and enable clean upgrades via new solution versions." },
+
+  { id:49, domain:"design", domainLabel:"Technical Design",
+    q:"Which Dataverse feature allows you to track all changes to records including who changed what and when, for compliance purposes?",
+    opts:["Business rules","Auditing","Duplicate detection","Activity feeds"],
+    ans:1, exp:"Dataverse Auditing logs all create, update, delete, and access operations on enabled entities, capturing the user, timestamp, and old/new values for compliance." },
+
+  { id:50, domain:"ux", domainLabel:"User Experience",
+    q:"A canvas app component needs to expose an output property so the parent screen can react to a change inside the component. What should you configure?",
+    opts:["Use a global variable inside the component","Define an Output property on the component and use OnReset","Define a custom Output property and call the component's property from parent","Use Navigate() to pass values"],
+    ans:2, exp:"Canvas app components support custom Output properties. The parent app can read the component's output property and use it in expressions to react to internal state changes." }
+];
+
+let revealed = 0;
+let correct = 0;
+let attempted = new Set();
+let currentDomain = 'all';
+
+const container = document.getElementById('q-container');
+const revealedEl = document.getElementById('revealed-q');
+const scoreEl = document.getElementById('score-q');
+const progFill = document.getElementById('prog-fill');
+const progText = document.getElementById('prog-text');
+
+const domainClasses = { design:'d-design', build:'d-build', improve:'d-improve', ux:'d-ux', extend:'d-extend', int:'d-int' };
+
+function renderCards(filter) {
+  container.innerHTML = '';
+  const qs = filter === 'all' ? QUESTIONS : QUESTIONS.filter(q => q.domain === filter);
+
+  qs.forEach(q => {
+    const card = document.createElement('div');
+    card.className = 'qcard';
+    card.dataset.id = q.id;
+
+    const optHtml = q.opts.map((o,i) => `
+      <div class="option" data-q="${q.id}" data-i="${i}">
+        <span class="option-letter">${String.fromCharCode(65+i)}</span>
+        <span>${o}</span>
+      </div>`).join('');
+
+    card.innerHTML = `
+      <div class="qcard-header" data-id="${q.id}">
+        <div class="q-num">Q${q.id}</div>
+        <div class="q-body">
+          <div class="q-domain ${domainClasses[q.domain]}">${q.domainLabel}</div>
+          <div class="q-text">${q.q}</div>
+        </div>
+        <div class="q-chevron">⌄</div>
+      </div>
+      <div class="q-options">${optHtml}</div>
+      <div class="q-answer">
+        <div class="answer-label">✓ Correct Answer: ${String.fromCharCode(65+q.ans)} — ${q.opts[q.ans]}</div>
+        <div class="answer-text">${q.exp}</div>
+      </div>`;
+    container.appendChild(card);
+  });
+
+  // Click on header toggles reveal
+  container.querySelectorAll('.qcard-header').forEach(h => {
+    h.addEventListener('click', () => {
+      const card = h.closest('.qcard');
+      card.classList.toggle('revealed');
+      if (card.classList.contains('revealed')) {
+        if (!attempted.has(parseInt(card.dataset.id))) {
+          revealed++;
+          attempted.add(parseInt(card.dataset.id));
+          revealedEl.textContent = revealed;
+          updateProgress();
+        }
+      }
+    });
+  });
+
+  // Click on option
+  container.querySelectorAll('.option').forEach(opt => {
+    opt.addEventListener('click', e => {
+      const qId = parseInt(opt.dataset.q);
+      const chosen = parseInt(opt.dataset.i);
+      const q = QUESTIONS.find(x => x.id === qId);
+      const card = container.querySelector(`.qcard[data-id="${qId}"]`);
+      if (card.querySelector('.option.correct') || card.querySelector('.option.wrong')) return;
+
+      const opts = card.querySelectorAll('.option');
+      opts[q.ans].classList.add('correct');
+      if (chosen !== q.ans) opts[chosen].classList.add('wrong');
+
+      card.classList.add('revealed');
+      if (!attempted.has(qId)) {
+        revealed++;
+        attempted.add(qId);
+        revealedEl.textContent = revealed;
+      }
+      if (chosen === q.ans) correct++;
+      const pct = Math.round((correct / attempted.size) * 100);
+      scoreEl.textContent = attempted.size > 0 ? pct + '%' : '—';
+      updateProgress();
+    });
+  });
+}
+
+function updateProgress() {
+  const pct = (revealed / QUESTIONS.length) * 100;
+  progFill.style.width = pct + '%';
+  progText.textContent = `${revealed} of ${QUESTIONS.length} answered`;
+}
+
+document.getElementById('filter-bar').addEventListener('click', e => {
+  const btn = e.target.closest('.filter-btn');
+  if (!btn) return;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  currentDomain = btn.dataset.domain;
+  renderCards(currentDomain);
+});
+
+renderCards('all');
+</script>
+</body>
+</html>
